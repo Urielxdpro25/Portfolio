@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porfolio</title>
+</head>
+
+<style>
+    .body {
+        font-family: Arial, sans-serif;
+        background-color: #000000;
+
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navbar {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .navbar a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 18px;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    .navbar a {
+        transition: all 0.3s ease;
+    }
+
+    .navbar a:hover {
+
+        background: rgba(252, 75, 8, 0.15);
+
+        backdrop-filter: blur(15px);
+
+        border: 1px solid #fc4b08;
+        border-radius: 15px;
+
+        box-shadow:
+            0 0 5px #fc4b08,
+            0 0 10px #fc4b08,
+            0 0 20px #fc4b08,
+            0 0 40px rgba(252, 75, 8, 0.8);
+
+        color: #fff;
+        text-shadow:
+            0 0 5px #fff,
+            0 0 10px #fc4b08,
+            0 0 20px #fc4b08;
+
+        transform: translateY(-2px) scale(1.05);
+    }
+
+
+    .foto {
+        width: 200px;
+        height: 200px;
+        background-image: url('logo2.png');
+        background-size: cover;
+        background-position: center;
+        border-radius: 50%;
+        margin-bottom: 30px;
+    }
+
+    .foto:hover {
+        transform: translateY(-5px) scale(1.02);
+
+        box-shadow:
+            0 0 10px #fff,
+
+            10px 0 20px #00ff66,
+            20px 0 40px #00ff66,
+            30px 0 60px #00ff66,
+
+            -10px 0 20px #ff003c,
+            -20px 0 40px #ff003c,
+            -30px 0 60px #ff003c;
+    }
+
+    .titulo {
+        color: #fff;
+        font-size: 36px;
+        margin-bottom: 10px;
+        text-align: center;
+        text-shadow:
+            0 0 11px #fff,
+            0 0 19px rgb(250, 0, 0),
+            0 0 40px rgb(250, 0, 0),
+            0 0 100px rgb(0, 0, 0),
+            0 0 120px rgb(255, 0, 0);
+
+    }
+
+    .descripcion {
+        color: #fff;
+        font-size: 18px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .contenedor {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+
+
+    .p {
+        font-size: 16px;
+        font-style: italic;
+        text-align: center;
+    }
+
+    .h2 {
+        color: rgb(255, 255, 255);
+        font-size: 24px;
+        margin-bottom: 15px;
+        font-weight: bold;
+
+
+    }
+
+    .card {
+        background-color: #111;
+        width: 300px;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transition:
+            transform 0.4s ease,
+            background 0.4s ease,
+            color 0.4s ease,
+            border-radius 0.4s ease,
+            box-shadow 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hr {
+        width: 80%;
+        border: none;
+        height: 2px;
+    }
+
+
+    .card:hover {
+        background: #000000;
+        color: rgb(225, 103, 103);
+
+        border-radius: 20px;
+
+        box-shadow:
+            0 0 10px rgba(250, 0, 0, 0.5),
+            0 0 20px rgba(250, 0, 0, 0.4),
+            0 0 40px rgba(250, 0, 0, 0.3),
+            0px 100px 100px rgba(250, 0, 0, 0.3);
+
+        transform: translateY(-5px) scale(1.02);
+
+
+    }
+
+
+    .card:hover .hr,
+    .hr:hover {
+
+        background: #000000;
+        color: rgb(225, 103, 103);
+
+        border-radius: 20px;
+
+        box-shadow:
+            0 0 5px #fff,
+            0 0 10px #44ffe0,
+            0 0 20px #44ffe0,
+            0 0 40px #44ffe0,
+            0 0 60px #44ffe0,
+            0 0 100px #44ffe0;
+
+
+
+        transform: translateY(-5px) scale(1.02);
+
+    }
+
+
+    .footer {
+        width: 100%;
+        text-align: center;
+        color: #fff;
+        text-decoration: none;
+        font-size: 18px;
+        padding: 10px 15px;
+        border-radius: 5px;
+        border: 1px solid #fc4b08;
+        margin-top: 30px;
+    }
+
+
+    /* From Uiverse.io by wilsondesouza */
+    ul {
+        list-style: none;
+    }
+
+    .example-2 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .example-2 .icon-content {
+        margin: 0 10px;
+        position: relative;
+    }
+
+    .example-2 .icon-content .tooltip {
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 5px;
+        opacity: 0;
+        visibility: hidden;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .example-2 .icon-content:hover .tooltip {
+        opacity: 1;
+        visibility: visible;
+        top: -50px;
+    }
+
+    .example-2 .icon-content a {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        color: #4d4d4d;
+        background-color: #fff;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .example-2 .icon-content a:hover {
+        box-shadow: 3px 2px 45px 0px rgb(0 0 0 / 12%);
+    }
+
+    .example-2 .icon-content a svg {
+        position: relative;
+        z-index: 1;
+        width: 30px;
+        height: 30px;
+    }
+
+    .example-2 .icon-content a:hover {
+        color: white;
+    }
+
+    .example-2 .icon-content a .filled {
+        position: absolute;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 0;
+        background-color: #000;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .example-2 .icon-content a:hover .filled {
+        height: 100%;
+    }
+
+    .example-2 .icon-content a[data-social="linkedin"] .filled,
+    .example-2 .icon-content a[data-social="linkedin"]~.tooltip {
+        background-color: #0274b3;
+    }
+
+    .example-2 .icon-content a[data-social="github"] .filled,
+    .example-2 .icon-content a[data-social="github"]~.tooltip {
+        background-color: #24262a;
+    }
+
+    .example-2 .icon-content a[data-social="instagram"] .filled,
+    .example-2 .icon-content a[data-social="instagram"]~.tooltip {
+        background: linear-gradient(45deg,
+                #405de6,
+                #5b51db,
+                #b33ab4,
+                #c135b4,
+                #e1306c,
+                #fd1f1f);
+    }
+
+    .example-2 .icon-content a[data-social="gmail"] .filled,
+    .example-2 .icon-content a[data-social="gmail"]~.tooltip {
+        background-color: #ea4335;
+    }
+</style>
+
+<body class="body">
+
+    <nav class="navbar">
+        <a href="#card1">Sobre mi</a>
+        <a href="Porfolio.html">Portfolio</a>
+        <a href="Contacto.html">Contacto</a>
+    </nav>
+
+
+    <h1 class="titulo">Mi Portfolio</h1>
+    <p class="descripcion">Bienvenido a mi portfolio, Soy Uriel Uncos Aquí encontrarás todo sobre mi desarrollo
+        profesional.</p>
+    <div class="foto"></div>
+
+    <br>
+
+    <!-- Seccion de las cards -->
+    <div class="contenedor"> <!--contenedor de cards-->
+
+        <div class="card" id="card1">
+            <h2 class="h2">Acerca de mi</h2>
+            <p class="p">Soy tecnico en programacion y desarrollador web.</p>
+            <p class="p">Egresado del Centro de Enzeñanza Tecnica (CET 30).</p>
+            <p class="p">Este año empeze a estudiar en el ITS en la carrera de Full Stack Developer.</p>
+
+            <hr class="hr">
+
+            <h2 class="h2"> Experiencia laboral </h2>
+
+        </div>
+
+        <div class="card" id="card2">
+            <h2 class="h2">Habilidades</h2>
+            <h2 class="h2">Habilidades Tecnicas</h2>
+            <ol type="I">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Angular</li>
+                <li>Ionic</li>
+                <li>MitApp Inventor</li>
+                <li>Desarrollo de aplicaciones móviles APK</li>
+                <li>Node.js</li>
+                <li>Conocimiento en Arduino</li>
+                <li>Xammp</li>
+                <li>HeidiSql</li>
+            </ol>
+
+            <hr class="hr">
+
+            <h2 class="h2">Habilidades Blandas</h2>
+            <ol type="I">
+                <li>Trabajo en equipo</li>
+                <li>Comunicación efectiva</li>
+                <li>Resolución de problemas</li>
+                <li>Liderazgo</li>
+                <li>Sociable</li>
+                <li>Adaptable</li>
+                <li>Transporte propio</li>
+                <li>Puntual</li>
+                <li>Proactivo</li>
+                <li>Responsable</li>
+            </ol>
+
+            </ol>
+
+        </div>
+
+        <div class="card" id="card3">
+            <h2 class="h2">Proyectos</h2>
+            <p class="p">
+                Como desarrollador web he diseñado y desarrollado varios proyectos personales para solventar problemas
+                de manera creativa.
+            </p>
+            <p class="p">Entre mis proyectos destacan:</p>
+
+            <ul type="square">
+                <li>
+                    Un sitio web interactivo de venta de periféricos para computadoras.
+                </li>
+
+                <li>
+                    Un anotador para el UNO y la loba, además de un Tutti Frutti virtual.
+                </li>
+                <br>
+                <hr class="hr">
+                <br>
+
+                <li>
+                    Aplicaciones diseñadas y desarrolladas en MitApp Inventor.
+
+                    <ol type="I">
+                        <li> Anotador de canciones para karaoke con buscador de letras.</li>
+                        <li> Aplicación de recetas de cocina.</li>
+                        <li> Aplicación de sonidos graciosos.</li>
+                        <li> Juego interactivo de un pez.</li>
+                    </ol>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card" id="card4">
+            <h2 class="h2">Contacto</h2>
+            <p class="p">Si deseas contactarme, puedes hacerlo a través de los siguientes medios:</p>
+
+            <br>
+
+            <!-- From Uiverse.io by wilsondesouza -->
+            <ul class="example-2">
+                <li class="icon-content">
+                    <a href="https://www.linkedin.com/in/uriel-uncos-005b1439a" aria-label="LinkedIn" data-social="linkedin">
+                        <div class="filled"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-linkedin" viewBox="0 0 16 16" xml:space="preserve">
+                            <path
+                                d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.１73-.43１.568-.87８ １.２３２-.87８.８６９ ０ １.２１６.６６２ １.２１６ １.６３４v３．８６５h２．４０１V９．２５c０-２．２２-１．１８４-３．２５２-２．７６４-３．２５２-１．２７４ ０-１．８４５.７-２．１６５ １．１９３v．０２５h－．０１６l．０１６－．０２５V６．１６９h－２．４c．０３．６７８ ０ ７．２２５ ０ ７．２２５z"
+                                fill="currentColor"></path>
+                        </svg>
+                    </a>
+                    <div class="tooltip">LinkedIn</div>
+                </li>
+                <li class="icon-content">
+                    <a href="https://www.github.com/Urielxdpro25/" aria-label="GitHub" data-social="github">
+                        <div class="filled"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-github" viewBox="0 0 16 16" xml:space="preserve">
+                            <path
+                                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.
+
+                                fill="currentColor"></path>
+                        </svg>
+                    </a>
+                    <div class="tooltip">GitHub</div>
+                </li>
+                <li class="icon-content">
+                    <a href="https://www.instagram.com/" aria-label="Instagram" data-social="instagram">
+                        <div class="filled"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-instagram" viewBox="0 0 16 16" xml:space="preserve">
+                            <path
+                                d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"
+                                fill="currentColor"></path>
+                        </svg>
+                    </a>
+                    <div class="tooltip">Instagram</div>
+                </li>
+
+
+                <li class="icon-content">
+                    <div class="tooltip">Gmail</div>
+                    <a data-social="gmail" aria-label="Gmail" href="#">
+                        <div class="filled"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                            <path
+                                d="M0 4v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2zm1.333.743L8 8.885l6.667-4.142v.79L8 9.673 1.333 5.333v-.79z" />
+                        </svg>
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+    </div><!--fin del contenedor de cards-->
+
+
+    <br>
+
+    <footer class="footer">
+        <p>&copy; 2026 Mi Portfolio. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+
+</html>
